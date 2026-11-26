@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Render kartu AstroCard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 24px; background: #08090a; color: #f4f4f5; font: 400 15px/1.5 Inter, system-ui, 'Segoe UI', Arial, sans-serif; }
+      header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; max-width: 72rem; margin: 0 auto 24px; }
+      h1 { margin: 0; font-size: 1.5rem; font-weight: 600; }
+      header p { flex-basis: 100%; margin: 0; color: #a1a5ad; max-width: 48rem; }
+      button { padding: 10px 18px; border: 0; border-radius: 999px; background: #d9f94b; color: #090a0c; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+      button:disabled { opacity: 0.5; cursor: progress; }
+      #status { color: #a1a5ad; }
+      #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; max-width: 72rem; margin: 0 auto; }
+      figure { display: grid; gap: 8px; margin: 0; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; background: #101114; }
+      canvas { width: 100%; height: auto; aspect-ratio: 5 / 7; border-radius: 8px; background: #0b0c0e; }
+      label { display: grid; grid-template-columns: 4.5rem 1fr 3rem; align-items: center; gap: 8px; font-size: 13px; color: #a1a5ad; }
+      label output { text-align: right; font-variant-numeric: tabular-nums; }
+      input[type='range'] { width: 100%; accent-color: #d9f94b; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Render kartu AstroCard</h1>
+      <p>Atur sudut tiap model sampai tampilannya enak, lalu unduh ZIP. Ekstrak isinya ke folder <code>public/</code> proyek (timpa <code>cards/</code>). Setelah itu kompilasi ulang <code>targets.mind</code>.</p>
+      <button id="download" type="button" disabled>Unduh ZIP</button>
+      <span id="status" role="status">Menyiapkan...</span>
+    </header>
+    <main id="grid"></main>
+    <script type="module" src="./render-cards.js"></script>
+  </body>
+</html>

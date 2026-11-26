@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+
+  --color-bg: #08090a;
+  --color-surface: #101114;
+  --color-surface-alt: #15171c;
+  --color-surface-elevated: #1b1e25;
+  --color-text: #f4f4f5;
+  --color-text-secondary: #a1a5ad;
+  /* 5.1:1 pada surface-elevated, 6.1:1 pada bg (WCAG AA untuk teks kecil) */
+  --color-muted: #8a8f99;
+  --color-accent: #d9f94b;
+  --color-accent-ink: #090a0c;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Panel HUD di atas kamera */
+  --color-panel: #101114;
+  --color-on-panel: #f4f4f5;
+  --color-on-panel-soft: #a1a5ad;
+
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+
+  --header-h: 4rem;
+  --grid-gap: clamp(16px, 2.2vw, 28px);
+  --card-pad: clamp(20px, 2.5vw, 32px);
+  --page-pad: clamp(20px, 4.5vw, 56px);
+  --section-pad: clamp(64px, 9vw, 112px);
+
+  --radius-1: 0.5rem;
+  --radius-2: 1rem;
+  --radius-3: 1.25rem;
+  --radius-pill: 9999px;
+  --tap: 2.75rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

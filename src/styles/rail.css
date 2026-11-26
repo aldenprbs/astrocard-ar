@@ -1,0 +1,233 @@
+/* Koleksi: rail kartu (src/ui/card-rail.ts) */
+.rail {
+  display: grid;
+  gap: var(--space-3);
+  container-type: inline-size;
+}
+
+.rail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.rail-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.rail-arrow {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    opacity 150ms var(--ease);
+}
+
+.rail-arrow:hover {
+  background: var(--color-surface-elevated);
+}
+
+.rail-arrow:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.rail-arrow[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rail-arrow[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+/* Scroller: snap native untuk sentuhan dan papan ketik, JS mengambil alih saat mouse menyeret. */
+.rail-scroller {
+  --rail-card: clamp(10.5rem, 56cqw, 15rem);
+  padding-block: var(--space-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.rail-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.rail-scroller:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+.rail-scroller[data-free='true'] {
+  scroll-snap-type: none;
+}
+
+.rail-scroller[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+@media (pointer: fine) {
+  .rail-scroller {
+    cursor: grab;
+    user-select: none;
+  }
+}
+
+.rail-track {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  width: max-content;
+  margin: 0;
+  padding: 0 calc(50cqw - var(--rail-card) / 2);
+  list-style: none;
+}
+
+.rail-card {
+  flex: none;
+  width: var(--rail-card);
+  scroll-snap-align: center;
+}
+
+.rail-card-btn {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: inherit;
+}
+
+.rail-card-btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.rail-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  margin-bottom: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  background: var(--color-surface-alt);
+  object-fit: cover;
+  opacity: 0.6;
+  transition:
+    opacity 250ms var(--ease),
+    border-color 250ms var(--ease);
+}
+
+.rail-card-btn[aria-current='true'] .rail-img {
+  border-color: var(--color-border-strong);
+  opacity: 1;
+}
+
+.rail-card-name {
+  color: var(--color-muted);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 250ms var(--ease);
+}
+
+.rail-card-btn[aria-current='true'] .rail-card-name {
+  color: var(--color-text);
+}
+
+/* Panel detail kartu yang sedang di tengah */
+.rail-panel {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--card-pad);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-3);
+  background: var(--color-surface);
+}
+
+.rail-name {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.spec-list {
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.spec-row dt {
+  color: var(--color-text-secondary);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/*
+  Kedalaman berjalan di luar main thread: tiap kartu adalah view timeline pada sumbu inline
+  (0% masuk dari kanan, 50% di tengah, 100% keluar ke kiri). Browser tanpa scroll-driven animation
+  menampilkan kartu datar. Reduced motion tidak mendapat efek miring.
+*/
+@keyframes rail-tilt {
+  0% {
+    transform: perspective(900px) translateZ(-180px) rotateY(-14deg);
+  }
+
+  50% {
+    transform: perspective(900px) translateZ(0) rotateY(0deg);
+  }
+
+  100% {
+    transform: perspective(900px) translateZ(-180px) rotateY(14deg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .rail-card {
+    view-timeline: --rail-card inline;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rail-tilt {
+      animation: rail-tilt linear both;
+      animation-timeline: --rail-card;
+    }
+  }
+}

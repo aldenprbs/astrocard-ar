@@ -1,0 +1,499 @@
+[
+  {
+    "id": "sun",
+    "targetIndex": 0,
+    "name": "Matahari",
+    "category": "Bintang pusat",
+    "image": "cards/sun.png",
+    "swatch": "#f2a33a",
+    "visual": {
+      "type": "glb",
+      "src": "models/sun.glb"
+    },
+    "description": "Matahari adalah bintang yang menjadi pusat Tata Surya. Gravitasinya yang sangat besar menahan semua planet agar tetap mengorbit, dan cahayanya menjadi sumber energi utama di Bumi. Massanya sekitar 99,8 persen dari seluruh massa Tata Surya. Di bagian intinya, hidrogen terus bergabung menjadi helium dan melepaskan energi, proses yang disebut fusi nuklir.",
+    "didYouKnow": "Cahaya Matahari butuh sekitar 8 menit 20 detik untuk sampai ke Bumi.",
+    "facts": [
+      {
+        "label": "Suhu permukaan",
+        "value": "± 5.500 °C"
+      },
+      {
+        "label": "Suhu inti",
+        "value": "± 15 juta °C"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 1,39 juta km"
+      },
+      {
+        "label": "Jarak ke Bumi",
+        "value": "± 150 juta km"
+      },
+      {
+        "label": "Peran",
+        "value": "Pusat gravitasi Tata Surya"
+      }
+    ]
+  },
+  {
+    "id": "mercury",
+    "targetIndex": 1,
+    "name": "Merkurius",
+    "category": "Planet terestrial",
+    "image": "cards/mercury.png",
+    "swatch": "#9a928a",
+    "visual": {
+      "type": "glb",
+      "src": "models/mercury.glb"
+    },
+    "description": "Merkurius adalah planet terkecil dan terdekat dengan Matahari. Karena hampir tidak punya atmosfer, panas siang hari tidak tertahan dan langsung hilang saat malam, sehingga suhunya sangat ekstrem. Permukaannya penuh kawah dan tampak mirip Bulan.",
+    "didYouKnow": "Satu hari di Merkurius (dari matahari terbit ke terbit berikutnya) berlangsung sekitar 176 hari Bumi, lebih lama daripada satu tahunnya yang hanya 88 hari.",
+    "facts": [
+      {
+        "label": "Suhu permukaan",
+        "value": "-180 s.d. 430 °C"
+      },
+      {
+        "label": "Gravitasi",
+        "value": "3,7 m/s²"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "88 hari"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 4.880 km"
+      },
+      {
+        "label": "Jarak ke Matahari",
+        "value": "± 58 juta km"
+      },
+      {
+        "label": "Satelit alami",
+        "value": "Tidak ada"
+      }
+    ]
+  },
+  {
+    "id": "venus",
+    "targetIndex": 2,
+    "name": "Venus",
+    "category": "Planet terestrial",
+    "image": "cards/venus.png",
+    "swatch": "#e3b66a",
+    "visual": {
+      "type": "glb",
+      "src": "models/venus.glb"
+    },
+    "description": "Venus berukuran hampir sama dengan Bumi, tetapi kondisinya sangat berbeda. Atmosfernya tebal dan kaya karbon dioksida sehingga menahan panas dengan kuat (efek rumah kaca). Karena itu Venus adalah planet terpanas di Tata Surya, bahkan lebih panas daripada Merkurius yang lebih dekat ke Matahari.",
+    "didYouKnow": "Satu hari di Venus (rotasi sekitar 243 hari Bumi) lebih lama daripada satu tahunnya (sekitar 225 hari Bumi).",
+    "facts": [
+      {
+        "label": "Suhu rata-rata",
+        "value": "± 465 °C"
+      },
+      {
+        "label": "Gravitasi",
+        "value": "8,87 m/s²"
+      },
+      {
+        "label": "Arah rotasi",
+        "value": "Berlawanan Bumi"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 12.104 km"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "± 225 hari"
+      },
+      {
+        "label": "Satelit alami",
+        "value": "Tidak ada"
+      }
+    ]
+  },
+  {
+    "id": "earth",
+    "targetIndex": 3,
+    "name": "Bumi",
+    "category": "Planet terestrial",
+    "image": "cards/earth.png",
+    "swatch": "#3b78c4",
+    "visual": {
+      "type": "glb",
+      "src": "models/earth.glb"
+    },
+    "description": "Bumi adalah satu-satunya tempat yang sejauh ini diketahui mendukung kehidupan. Sekitar 71 persen permukaannya tertutup air. Atmosfernya yang kaya nitrogen dan oksigen melindungi makhluk hidup dan menjaga suhu tetap stabil. Sumbu Bumi miring 23,5°, dan kemiringan inilah yang menghasilkan pergantian musim.",
+    "didYouKnow": "Di khatulistiwa, permukaan Bumi bergerak sekitar 1.670 km/jam akibat rotasi. Kita tidak merasakannya karena semuanya ikut bergerak bersama.",
+    "facts": [
+      {
+        "label": "Gravitasi",
+        "value": "9,8 m/s²"
+      },
+      {
+        "label": "Periode rotasi",
+        "value": "± 24 jam"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "± 365,25 hari"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 12.742 km"
+      },
+      {
+        "label": "Jarak ke Matahari",
+        "value": "± 150 juta km"
+      },
+      {
+        "label": "Atmosfer",
+        "value": "± 78% nitrogen, 21% oksigen"
+      },
+      {
+        "label": "Satelit alami",
+        "value": "1 (Bulan)"
+      }
+    ]
+  },
+  {
+    "id": "moon",
+    "targetIndex": 4,
+    "name": "Bulan",
+    "category": "Satelit alami Bumi",
+    "image": "cards/moon.png",
+    "swatch": "#b8b8b8",
+    "visual": {
+      "type": "glb",
+      "src": "models/moon.glb"
+    },
+    "description": "Bulan adalah satu-satunya satelit alami Bumi. Gravitasinya menarik air laut dan menyebabkan pasang surut. Bulan selalu menampakkan sisi yang sama ke Bumi karena waktu rotasi dan waktu revolusinya sama. Permukaannya berupa kawah tumbukan dan dataran gelap bekas lava purba.",
+    "didYouKnow": "Bulan menjauh dari Bumi sekitar 3,8 cm setiap tahun.",
+    "facts": [
+      {
+        "label": "Gravitasi",
+        "value": "1,62 m/s²"
+      },
+      {
+        "label": "Jarak ke Bumi",
+        "value": "± 384.400 km"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "27,3 hari"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 3.474 km"
+      },
+      {
+        "label": "Atmosfer",
+        "value": "Nyaris tidak ada"
+      }
+    ]
+  },
+  {
+    "id": "mars",
+    "targetIndex": 5,
+    "name": "Mars",
+    "category": "Planet terestrial",
+    "image": "cards/mars.png",
+    "swatch": "#b5532f",
+    "visual": {
+      "type": "glb",
+      "src": "models/mars.glb"
+    },
+    "description": "Mars dijuluki planet merah karena permukaannya mengandung besi oksida, atau karat. Atmosfernya tipis dan sebagian besar berupa karbon dioksida, sehingga suhunya dingin. Jejak aliran air di masa lalu membuat Mars menjadi target utama penjelajahan robotik dan pencarian tanda kehidupan.",
+    "didYouKnow": "Olympus Mons, gunung berapi tertinggi di Tata Surya, sekitar 2,5 kali lebih tinggi daripada Gunung Everest.",
+    "facts": [
+      {
+        "label": "Suhu rata-rata",
+        "value": "-65 °C"
+      },
+      {
+        "label": "Gravitasi",
+        "value": "3,72 m/s²"
+      },
+      {
+        "label": "Gunung tertinggi",
+        "value": "Olympus Mons (± 22 km)"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 6.779 km"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "± 687 hari"
+      },
+      {
+        "label": "Satelit alami",
+        "value": "2 (Phobos dan Deimos)"
+      }
+    ]
+  },
+  {
+    "id": "jupiter",
+    "targetIndex": 6,
+    "name": "Jupiter",
+    "category": "Planet raksasa gas",
+    "image": "cards/jupiter.png",
+    "swatch": "#d9a86c",
+    "visual": {
+      "type": "glb",
+      "src": "models/jupiter.glb"
+    },
+    "description": "Jupiter adalah planet terbesar di Tata Surya. Planet gas raksasa ini hampir seluruhnya terdiri atas hidrogen dan helium, dan tidak punya permukaan padat. Bintik Merah Raksasa yang tampak di permukaannya adalah badai yang sudah teramati selama ratusan tahun dan lebarnya melebihi Bumi.",
+    "didYouKnow": "Massa Jupiter sekitar dua setengah kali massa gabungan semua planet lain di Tata Surya.",
+    "facts": [
+      {
+        "label": "Gravitasi",
+        "value": "24,79 m/s²"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "11,9 tahun"
+      },
+      {
+        "label": "Periode rotasi",
+        "value": "± 10 jam"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 139.820 km"
+      },
+      {
+        "label": "Ciri khas",
+        "value": "Bintik Merah Raksasa"
+      },
+      {
+        "label": "Satelit alami",
+        "value": "Lebih dari 90"
+      }
+    ]
+  },
+  {
+    "id": "saturn",
+    "targetIndex": 7,
+    "name": "Saturnus",
+    "category": "Planet raksasa gas",
+    "image": "cards/saturn.png",
+    "swatch": "#d9c08a",
+    "visual": {
+      "type": "glb",
+      "src": "models/saturn.glb",
+      "rotationDeg": [
+        -90,
+        0,
+        0
+      ]
+    },
+    "description": "Saturnus terkenal dengan cincinnya yang megah. Cincin itu tersusun dari bongkahan es dan batuan, dari butiran kecil sampai sebesar rumah. Saturnus adalah planet gas raksasa yang sangat ringan untuk ukurannya, dengan atmosfer berupa hidrogen dan helium.",
+    "didYouKnow": "Massa jenis rata-rata Saturnus lebih kecil daripada air. Jika ada bak mandi yang cukup besar, planet ini akan mengapung.",
+    "facts": [
+      {
+        "label": "Suhu rata-rata",
+        "value": "-140 °C"
+      },
+      {
+        "label": "Gravitasi",
+        "value": "10,44 m/s²"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "29,5 tahun"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 116.460 km"
+      },
+      {
+        "label": "Cincin",
+        "value": "Tersusun dari es dan batuan"
+      },
+      {
+        "label": "Satelit terbesar",
+        "value": "Titan"
+      }
+    ]
+  },
+  {
+    "id": "uranus",
+    "targetIndex": 8,
+    "name": "Uranus",
+    "category": "Planet raksasa es",
+    "image": "cards/uranus.png",
+    "swatch": "#8fd3d9",
+    "visual": {
+      "type": "glb",
+      "src": "models/uranus.glb"
+    },
+    "description": "Uranus adalah planet raksasa es yang berputar dengan sumbu miring sekitar 98°, sehingga seolah menggelinding di orbitnya. Warna biru kehijauannya berasal dari gas metana di atmosfer. Uranus juga memiliki cincin yang tipis dan gelap.",
+    "didYouKnow": "Karena sumbunya miring, tiap kutub Uranus mengalami siang terus-menerus dan malam terus-menerus masing-masing sekitar 42 tahun.",
+    "facts": [
+      {
+        "label": "Suhu terendah",
+        "value": "-224 °C"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "84 tahun"
+      },
+      {
+        "label": "Kemiringan poros",
+        "value": "98°"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 50.724 km"
+      },
+      {
+        "label": "Jarak ke Matahari",
+        "value": "± 2,9 miliar km"
+      }
+    ]
+  },
+  {
+    "id": "neptune",
+    "targetIndex": 9,
+    "name": "Neptunus",
+    "category": "Planet raksasa es",
+    "image": "cards/neptune.png",
+    "swatch": "#3d5fd1",
+    "visual": {
+      "type": "glb",
+      "src": "models/neptune.glb"
+    },
+    "description": "Neptunus adalah planet terjauh dari Matahari. Warna birunya berasal dari metana di atmosfer. Meski sangat jauh dari sumber panas, Neptunus punya angin tercepat di Tata Surya, yang berasal dari panas internal planet itu sendiri.",
+    "didYouKnow": "Neptunus ditemukan pada 1846 lewat perhitungan matematika, sebelum benar-benar terlihat lewat teleskop.",
+    "facts": [
+      {
+        "label": "Gravitasi",
+        "value": "11,15 m/s²"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "165 tahun"
+      },
+      {
+        "label": "Kecepatan angin",
+        "value": "± 2.100 km/jam"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 49.244 km"
+      },
+      {
+        "label": "Jarak ke Matahari",
+        "value": "± 4,5 miliar km"
+      }
+    ]
+  },
+  {
+    "id": "pluto",
+    "targetIndex": 10,
+    "name": "Pluto",
+    "category": "Planet kerdil",
+    "image": "cards/pluto.png",
+    "swatch": "#c9a98a",
+    "visual": {
+      "type": "glb",
+      "src": "models/pluto.glb"
+    },
+    "description": "Pluto adalah planet kerdil yang berada di Sabuk Kuiper, wilayah benda-benda es di tepi Tata Surya. Sejak 2006 Pluto tidak lagi digolongkan sebagai planet, karena orbitnya belum bersih dari benda-benda lain di sekitarnya. Foto dari wahana New Horizons memperlihatkan hamparan nitrogen beku berbentuk hati di permukaannya.",
+    "didYouKnow": "Wahana New Horizons meluncur pada 2006 dan baru melintasi Pluto pada 2015, setelah perjalanan hampir sepuluh tahun.",
+    "facts": [
+      {
+        "label": "Suhu permukaan",
+        "value": "± -230 °C"
+      },
+      {
+        "label": "Gravitasi",
+        "value": "0,62 m/s²"
+      },
+      {
+        "label": "Periode revolusi",
+        "value": "248 tahun"
+      },
+      {
+        "label": "Diameter",
+        "value": "± 2.377 km"
+      },
+      {
+        "label": "Satelit terbesar",
+        "value": "Charon"
+      }
+    ]
+  },
+  {
+    "id": "rocket",
+    "targetIndex": 11,
+    "name": "Roket Peluncur",
+    "category": "Wahana antariksa",
+    "image": "cards/rocket.png",
+    "swatch": "#e5e7eb",
+    "visual": {
+      "type": "glb",
+      "src": "models/rocket.glb"
+    },
+    "description": "Roket bergerak dengan menyemburkan gas panas ke belakang. Menurut hukum ketiga Newton, semburan itu menghasilkan dorongan ke arah sebaliknya. Roket membawa bahan bakar dan pengoksidasinya sendiri, sehingga tetap bisa bekerja di ruang hampa. Fungsinya mengantar satelit, wahana, dan astronaut ke luar angkasa.",
+    "didYouKnow": "Roket harus melaju sekitar 7,8 km/s agar bisa mengorbit Bumi, dan 11,2 km/s agar benar-benar lepas dari gravitasinya.",
+    "facts": [
+      {
+        "label": "Kecepatan orbit rendah",
+        "value": "± 7,8 km/s"
+      },
+      {
+        "label": "Kecepatan lepas Bumi",
+        "value": "11,2 km/s"
+      },
+      {
+        "label": "Prinsip kerja",
+        "value": "Hukum ketiga Newton"
+      },
+      {
+        "label": "Fungsi",
+        "value": "Meluncurkan muatan ke luar angkasa"
+      }
+    ]
+  },
+  {
+    "id": "iss",
+    "targetIndex": 12,
+    "name": "ISS",
+    "category": "Stasiun luar angkasa",
+    "image": "cards/iss.png",
+    "swatch": "#9aa3b2",
+    "visual": {
+      "type": "glb",
+      "src": "models/iss.glb"
+    },
+    "description": "Stasiun Luar Angkasa Internasional (ISS) adalah laboratorium yang mengorbit Bumi dan dihuni astronot dari berbagai negara. Stasiun ini dibangun lewat kerja sama badan antariksa Amerika Serikat, Rusia, Eropa, Jepang, dan Kanada. Di sana para astronot meneliti dampak gravitasi mikro pada tubuh manusia, bahan, dan tanaman.",
+    "didYouKnow": "Karena mengelilingi Bumi sekitar 16 kali sehari, astronot di ISS melihat sekitar 16 matahari terbit dan terbenam setiap hari.",
+    "facts": [
+      {
+        "label": "Ketinggian orbit",
+        "value": "± 408 km"
+      },
+      {
+        "label": "Kecepatan orbit",
+        "value": "28.000 km/jam"
+      },
+      {
+        "label": "Orbit per hari",
+        "value": "± 16 kali"
+      },
+      {
+        "label": "Berawak sejak",
+        "value": "November 2000"
+      },
+      {
+        "label": "Fungsi",
+        "value": "Riset antariksa"
+      }
+    ]
+  }
+]
