@@ -1,4 +1,5 @@
 import { ROUTES } from './config/constants';
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/main.css';
 import './styles/landing.css';

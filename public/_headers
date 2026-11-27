@@ -4,7 +4,25 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(self), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Nama file font memuat versi, jadi aman di-cache permanen.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Aset statis tanpa hash di nama file. Seminggu segar, lalu diperbarui di latar belakang.
+/models/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/audio/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/cards/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/hero/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/targets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/draco/*
+  Cache-Control: public, max-age=2592000

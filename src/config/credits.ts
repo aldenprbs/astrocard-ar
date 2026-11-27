@@ -83,6 +83,12 @@ export const CREDITS: readonly Credit[] = [
     url: 'https://hiukim.github.io/mind-ar-js-doc/',
   },
   {
+    name: 'Inter oleh The Inter Project Authors',
+    use: 'Font antarmuka (dilayani dari domain sendiri)',
+    license: 'SIL OFL 1.1',
+    url: 'https://rsms.me/inter/',
+  },
+  {
     name: 'Three.js',
     use: 'Render objek 3D',
     url: 'https://threejs.org/',

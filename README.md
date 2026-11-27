@@ -64,7 +64,7 @@ Urutan di bawah sama dengan `targetIndex` di `src/data/cards.json` (0 sampai 12)
 
 ### Catatan Progres / Sisa Pekerjaan
 
-- `public/models/saturn.glb` masih berukuran sekitar 10,9 MiB (target di bawah 3 MB per model). Di jaringan lambat, batas muat aset 30 detik bisa terlewati dan Saturnus tampil sebagai bola polos.
+- Geometri semua model planet sudah dikompresi Draco (saturn.glb turun dari sekitar 10,9 MiB ke sekitar 0,55 MiB). Tekstur belum dioptimasi, `sun.glb` (sekitar 1,8 MiB) dan `jupiter.glb` (sekitar 0,9 MiB) masih memuat tekstur PNG besar. Tampilan model hasil kompresi belum diuji langsung di perangkat.
 - Kode audio sudah terpasang, tetapi file MP3 narasi belum dibuat. Selama `public/audio/` kosong, aplikasi memakai suara bawaan perangkat. Naskah siap generate ada di `docs/NARASI-ELEVENLABS.md`.
 - Fitur lanjutan sesuai rancangan PB-1 (interaksi multi-kartu atau perbandingan skala, kuis) dapat dilanjutkan pada tahap menuju PB-3.
 - Hasil uji scan di perangkat nyata belum didokumentasikan. Status verifikasi landing page ada di `docs/QA-LANDING.md`, dan checklist audio, bottom sheet, serta popup ada di `docs/QA-AR-AUDIO.md`.
@@ -118,8 +118,9 @@ Aset lain yang dibutuhkan:
 
 | Lokasi | Isi |
 |---|---|
-| `public/models/*.glb` | 13 model sesuai `cards.json`. `rocket.glb` dan `iss.glb` memakai kompresi Draco |
-| `public/draco/gltf/` | Decoder Draco (salinan dari three). Wajib untuk model Draco |
+| `public/models/*.glb` | 13 model sesuai `cards.json`. Semua memakai kompresi Draco geometri |
+| `public/draco/gltf/` | Decoder Draco (salinan dari three). Wajib untuk semua model |
+| `public/fonts/` | Inter variabel subset latin (self-host) dan lisensi OFL. Nama file memuat versi karena di-cache permanen |
 | `public/cards/*.png` | Gambar kartu 1000x1400 px untuk galeri, unduhan, dan cetak |
 | `public/cards/thumb/*.webp` | Versi kecil 640x896 untuk landing dan galeri. Jika tidak ada, tampilan memakai PNG penuh |
 | `public/textures/*.webp` | Tekstur planet untuk visual bertipe `sphere` (opsional, folder belum ada, tanpa file jatuh ke warna dasar) |
@@ -147,7 +148,8 @@ astrocard-ar/
 │   ├── _headers           # Header keamanan dan cache untuk hosting statis
 │   ├── audio/             # Narasi per kartu: <id>.mp3 (nama sama dengan field audio di cards.json)
 │   ├── cards/             # 13 kartu (1000x1400 px) dan thumb/ (WebP)
-│   ├── draco/gltf/        # Decoder Draco (wajib untuk rocket.glb dan iss.glb)
+│   ├── draco/gltf/        # Decoder Draco (wajib untuk semua .glb)
+│   ├── fonts/             # Inter variabel subset latin + lisensi OFL
 │   ├── hero/              # Gambar judul landing
 │   ├── models/            # Model 3D (.glb) untuk 13 objek
 │   └── targets/           # targets.mind hasil kompilasi MindAR
