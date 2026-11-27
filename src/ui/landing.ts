@@ -6,6 +6,7 @@ import { assetUrl, thumbUrl } from '../utils/asset-url';
 import { el } from '../utils/dom';
 import { logError } from '../utils/logger';
 import { createBounceCards, type BounceCards } from './bounce-cards';
+import { createCardDialog } from './card-dialog';
 import { createCardRail, type CardRail } from './card-rail';
 import { createGalaxy, type Galaxy } from './galaxy';
 import { createTips, sectionHead } from './card-view';
@@ -121,10 +122,14 @@ function buildFaq(): HTMLElement {
       el(
         'div',
         { class: 'faq' },
-        FAQ.map((item) =>
-          el('details', { class: 'faq-item' }, [
-            el('summary', {}, [el('span', {}, [item.question])]),
-            el('p', {}, [item.answer]),
+        FAQ.map((item, i) =>
+          el('div', { class: 'faq-item', 'data-open': 'false' }, [
+            el('h3', { class: 'faq-h' }, [
+              el('button', { class: 'faq-q', type: 'button', id: `faq-q-${i}`, 'aria-expanded': 'false', 'aria-controls': `faq-a-${i}` }, [item.question]),
+            ]),
+            el('div', { class: 'faq-a', id: `faq-a-${i}`, role: 'region', 'aria-labelledby': `faq-q-${i}` }, [
+              el('div', { class: 'faq-a-inner' }, [el('p', {}, [item.answer])]),
+            ]),
           ]),
         ),
       ),
@@ -170,7 +175,8 @@ export const renderLanding: PageRenderer = (root) => {
   document.title = `${APP_NAME} | Pindai kartu, lihat Tata Surya`;
 
   const header = createHeader();
-  const rail = createCardRail(CARDS);
+  const dialog = createCardDialog();
+  const rail = createCardRail(CARDS, (card, source) => dialog.open(card, source));
   const heroCards = createHeroCards();
   const galaxy = createHeroGalaxy();
   const main = el('main', { class: 'landing', id: MAIN_ID, tabindex: '-1' }, [
@@ -181,10 +187,18 @@ export const renderLanding: PageRenderer = (root) => {
     buildFaq(),
     buildCta(),
   ]);
-  root.append(header.element, main, buildFooter());
+  root.append(header.element, main, buildFooter(), dialog.element);
 
   const onMainClick = (event: Event): void => {
     if (!(event.target instanceof Element) || !isPlainClick(event)) return;
+    const question = event.target.closest<HTMLElement>('.faq-q');
+    const item = question?.closest<HTMLElement>('.faq-item');
+    if (question && item) {
+      const open = item.dataset['open'] !== 'true';
+      item.dataset['open'] = String(open);
+      question.setAttribute('aria-expanded', String(open));
+      return;
+    }
     const link = event.target.closest<HTMLElement>('a[data-section]');
     if (link) handleSectionLink(event, link);
   };
@@ -221,6 +235,7 @@ export const renderLanding: PageRenderer = (root) => {
   return () => {
     disposed = true;
     stopHeading?.();
+    dialog.dispose();
     rail.dispose();
     heroCards.dispose();
     galaxy?.dispose();

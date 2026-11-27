@@ -65,7 +65,9 @@ function chevron(direction: 'left' | 'right'): SVGSVGElement {
   return svg;
 }
 
-export function createCardRail(cards: readonly Card[]): CardRail {
+export type OpenCard = (card: Card, source: HTMLElement) => void;
+
+export function createCardRail(cards: readonly Card[], onOpen?: OpenCard): CardRail {
   const lastIndex = Math.max(0, cards.length - 1);
   let active = -1;
 
@@ -120,7 +122,8 @@ export function createCardRail(cards: readonly Card[]): CardRail {
   const category = el('p', { class: 'mono-label' });
   const name = el('h3', { class: 'rail-name' });
   const specs = el('dl', { class: 'spec-list' });
-  const panel = el('div', { class: 'rail-panel' }, [category, name, specs]);
+  const more = el('button', { class: 'btn btn-ghost', type: 'button', 'aria-haspopup': 'dialog' }, ['Baca penjelasan lengkap']);
+  const panel = el('div', { class: 'rail-panel' }, [category, name, specs, el('div', { class: 'actions' }, [more])]);
   const panelWrap = el('div', { class: 'container' }, [panel]);
 
   const element = el('div', { class: 'rail', 'data-reveal': '' }, [bar, scroller, panelWrap]);
@@ -143,7 +146,11 @@ export function createCardRail(cards: readonly Card[]): CardRail {
     specs.replaceChildren(
       ...card.facts
         .slice(0, FACTS_SHOWN)
-        .map((fact) => el('div', { class: 'spec-row' }, [el('dt', {}, [fact.label]), el('dd', {}, [fact.value])])),
+        .map((fact, i) => {
+          const row = el('div', { class: 'spec-row' }, [el('dt', {}, [fact.label]), el('dd', {}, [fact.value])]);
+          row.style.setProperty('--i', String(i));
+          return row;
+        }),
     );
     panel.classList.remove('is-switching');
     void panel.offsetWidth; // memulai ulang animasi CSS
@@ -343,8 +350,19 @@ export function createCardRail(cards: readonly Card[]): CardRail {
     setFree(false);
   };
 
+  const openActive = (): void => {
+    const image = buttons[active]?.querySelector<HTMLElement>('.rail-img');
+    const card = cards[active];
+    if (image && card) onOpen?.(card, image);
+  };
+
   const onKeyDown = (event: KeyboardEvent): void => {
     if (event.target !== scroller) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      openActive();
+      return;
+    }
     const index = currentIndex();
     let nextIndex: number;
     switch (event.key) {
@@ -371,7 +389,9 @@ export function createCardRail(cards: readonly Card[]): CardRail {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest<HTMLButtonElement>('.rail-card-btn');
     const index = button ? buttons.indexOf(button) : -1;
-    if (index >= 0 && index !== currentIndex()) goTo(index);
+    if (index < 0) return;
+    if (index === currentIndex()) openActive();
+    else goTo(index);
   };
 
   const onPrev = (): void => goTo(currentIndex() - 1);
@@ -390,6 +410,7 @@ export function createCardRail(cards: readonly Card[]): CardRail {
   track.addEventListener('click', onTrackClick);
   prev.addEventListener('click', onPrev);
   next.addEventListener('click', onNext);
+  more.addEventListener('click', openActive);
 
   const dispose: Cleanup = () => {
     cancelAnimationFrame(scrollRaf);
@@ -407,6 +428,7 @@ export function createCardRail(cards: readonly Card[]): CardRail {
     track.removeEventListener('click', onTrackClick);
     prev.removeEventListener('click', onPrev);
     next.removeEventListener('click', onNext);
+    more.removeEventListener('click', openActive);
   };
 
   return { element, dispose };

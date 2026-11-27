@@ -1,6 +1,8 @@
+/* Design token Niconsite: warna, tipografi, spacing, radius, border, shadow, grid, gerak. */
 :root {
   color-scheme: dark;
 
+  /* Warna */
   --color-bg: #08090a;
   --color-surface: #101114;
   --color-surface-alt: #15171c;
@@ -10,33 +12,72 @@
   /* 5.1:1 pada surface-elevated, 6.1:1 pada bg (WCAG AA untuk teks kecil) */
   --color-muted: #8a8f99;
   --color-accent: #d9f94b;
+  --color-accent-hover: #e6ff6b;
   --color-accent-ink: #090a0c;
   --color-border: rgba(255, 255, 255, 0.1);
   --color-border-strong: rgba(255, 255, 255, 0.2);
+  --color-overlay: rgba(8, 9, 10, 0.72);
 
   /* Panel HUD di atas kamera */
   --color-panel: #101114;
   --color-on-panel: #f4f4f5;
   --color-on-panel-soft: #a1a5ad;
 
+  /* Tipografi */
   --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-hero: clamp(2.5rem, 8vw, 4.75rem);
+  --text-display: clamp(1.75rem, 4.5vw, 2.5rem);
 
+  /* Spacing (skala 4 px) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
 
+  /* Radius: kontrol md, kartu dan gambar xl, wadah besar 2xl, tombol full */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Border */
+  --border-width-hairline: 1px;
+  --border-width-thin: 1.5px;
+  --border-width-medium: 2px;
+  --border-width-thick: 3px;
+
+  /* Shadow (UI gelap memakai hitam pekat) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.45), 0 28px 56px -12px rgba(0, 0, 0, 0.75);
+
+  /* Grid dan layout */
+  --container-max: 75rem;
   --header-h: 4rem;
   --grid-gap: clamp(16px, 2.2vw, 28px);
   --card-pad: clamp(20px, 2.5vw, 32px);
   --page-pad: clamp(20px, 4.5vw, 56px);
   --section-pad: clamp(64px, 9vw, 112px);
+  /* Jarak judul section ke bawah header saat tujuan anchor */
+  --scroll-gap: var(--space-6);
 
-  --radius-1: 0.5rem;
-  --radius-2: 1rem;
-  --radius-3: 1.25rem;
-  --radius-pill: 9999px;
   --tap: 2.75rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -4,6 +4,7 @@ import './styles/tokens.css';
 import './styles/main.css';
 import './styles/landing.css';
 import './styles/rail.css';
+import './styles/dialog.css';
 import './styles/ar.css';
 import { renderArPage } from './ui/ar-page';
 import { renderCredits } from './ui/credits';

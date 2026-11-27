@@ -16,12 +16,12 @@ function animateReveals(main: HTMLElement): void {
   const items = all(main, '[data-reveal]');
   if (items.length === 0) return;
 
-  gsap.set(items, { autoAlpha: 0, y: 28 });
+  gsap.set(items, { autoAlpha: 0, y: 16 });
   ScrollTrigger.batch(items, {
     start: 'top 90%',
     once: true,
     onEnter: (batch) => {
-      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09, overwrite: true });
+      gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true });
     },
   });
 }

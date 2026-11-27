@@ -6,7 +6,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scroll-padding-top: var(--header-h);
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -44,7 +45,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: var(--border-width-thick) solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -85,9 +86,9 @@ a {
   align-items: center;
   justify-content: center;
   min-height: var(--tap);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-6);
   border: 2px solid var(--color-text);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -111,7 +112,7 @@ a {
 /* Kredit */
 .credits {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .credit p {
@@ -138,8 +139,8 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--space-3), env(safe-area-inset-right))
-    max(var(--space-3), env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left));
+  padding: max(var(--space-4), env(safe-area-inset-top)) max(var(--space-4), env(safe-area-inset-right))
+    max(var(--space-4), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left));
   pointer-events: none;
 }
 
@@ -161,8 +162,8 @@ a {
 }
 
 .hud-hint {
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
   background: var(--color-panel);
   text-align: center;
 }
@@ -178,7 +179,7 @@ a {
 .fact {
   display: flex;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: var(--space-2) 0;
   border-bottom: 1px solid var(--color-border);
 }
@@ -200,18 +201,17 @@ a {
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4);
+  gap: var(--space-4);
+  padding: var(--space-6);
   background: var(--color-panel);
   color: var(--color-on-panel);
   text-align: center;
 }
 
 .skeleton {
-  border-radius: var(--radius-1);
-  background: linear-gradient(90deg, var(--color-surface), var(--color-surface-elevated), var(--color-surface));
-  background-size: 200% 100%;
-  animation: shimmer 1.4s linear infinite;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-elevated);
+  animation: pulse 1.6s var(--ease) infinite alternate;
 }
 
 .skeleton-title {
@@ -224,9 +224,9 @@ a {
   height: 1rem;
 }
 
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
+@keyframes pulse {
+  from {
+    opacity: 0.45;
   }
 }
 
