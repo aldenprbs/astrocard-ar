@@ -1,7 +1,22 @@
+import type { Narrator } from '../audio/narrator';
 import { ROUTES } from '../config/constants';
 import type { Card } from '../types/card';
+import { assetUrl, thumbUrl } from '../utils/asset-url';
 import { el } from '../utils/dom';
 import type { ErrorCopy } from './ar-errors';
+import {
+  createAudioMessage,
+  createMuteButton,
+  createPlayButton,
+  createReplayButton,
+  type Control,
+} from './audio-controls';
+import { icon } from './icons';
+
+export interface HudOptions {
+  readonly narrator: Narrator;
+  readonly onOpenDetail: (card: Card, trigger: HTMLElement) => void;
+}
 
 export interface Hud {
   readonly element: HTMLElement;
@@ -9,41 +24,48 @@ export interface Hud {
   showReady(): void;
   showError(copy: ErrorCopy, onRetry: () => void): void;
   setCard(card: Card | null): void;
+  dispose(): void;
 }
 
-export function createHud(): Hud {
+export function createHud(options: HudOptions): Hud {
+  const { narrator, onOpenDetail } = options;
   let ready = false;
   let current: Card | null = null;
+  // Kartu yang isinya sedang tergambar di sheet. Tetap terisi saat sheet memudar keluar, supaya teks tidak kosong mendadak.
+  let rendered: Card | null = null;
+  let triedFullImage = false;
   let retryHandler: (() => void) | null = null;
 
-  const nameEl = el('p', { class: 'hud-name', 'aria-live': 'polite' });
+  const mute = createMuteButton(narrator);
   const top = el('header', { class: 'hud-top' }, [
     el('a', { class: 'btn btn-panel', href: `#${ROUTES.landing}` }, ['Menu']),
-    nameEl,
+    mute.element,
   ]);
 
   const hint = el('p', { class: 'hud-hint' }, ['Arahkan kamera ke kartu AstroCard dari jarak 15 sampai 30 cm.']);
-  const factsButton = el(
-    'button',
-    { class: 'btn btn-primary', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'facts-panel' },
-    ['Penjelasan dan fakta'],
-  );
-  const bottom = el('div', { class: 'hud-bottom' }, [hint, factsButton]);
+  const bottom = el('div', { class: 'hud-bottom' }, [hint]);
 
-  const panelTitle = el('h2', { class: 'panel-title', id: 'facts-title' });
-  const closeButton = el('button', { class: 'btn btn-panel', type: 'button' }, ['Tutup']);
-  const panelCategory = el('p', { class: 'panel-category' });
-  const panelDesc = el('p', { class: 'panel-desc' });
-  const panelList = el('dl', { class: 'facts' });
-  const panelTrivia = el('p', { class: 'panel-trivia' });
-  const panel = el(
+  const thumbImage = el('img', { alt: '', width: '640', height: '896', decoding: 'async' });
+  const thumbButton = el('button', { class: 'sheet-thumb', type: 'button' }, [thumbImage]);
+  const title = el('h2', { class: 'sheet-title', id: 'sheet-title', 'aria-live': 'polite' });
+  const summary = el('p', { class: 'sheet-summary' });
+  const detailButton = el('button', { class: 'btn btn-ghost btn-detail', type: 'button' }, [
+    icon('expand'),
+    'Detail 3D',
+  ]);
+
+  const play = createPlayButton(narrator, 'Putar audio', 'btn btn-primary');
+  const replay = createReplayButton(narrator);
+  const message = createAudioMessage(narrator);
+  const controls: Control[] = [mute, play, replay, message];
+
+  const sheet = el(
     'section',
-    { class: 'panel', id: 'facts-panel', 'aria-labelledby': 'facts-title', hidden: '' },
+    { class: 'sheet', 'aria-labelledby': 'sheet-title', 'data-open': 'false', inert: '' },
     [
-      el('div', { class: 'panel-head' }, [el('div', {}, [panelTitle, panelCategory]), closeButton]),
-      panelDesc,
-      panelList,
-      panelTrivia,
+      el('div', { class: 'sheet-main' }, [thumbButton, el('div', {}, [title, summary])]),
+      message.element,
+      el('div', { class: 'sheet-actions' }, [play.element, replay.element, detailButton]),
     ],
   );
 
@@ -66,43 +88,42 @@ export function createHud(): Hud {
   ]);
   retryButton.addEventListener('click', () => retryHandler?.());
 
-  const element = el('div', { class: 'hud' }, [top, bottom, panel, loading, errorBox]);
+  const element = el('div', { class: 'hud' }, [top, bottom, sheet, loading, errorBox]);
+
+  function fillSheet(card: Card): void {
+    rendered = card;
+    title.textContent = card.name;
+    summary.textContent = card.summary;
+    triedFullImage = false;
+    thumbImage.hidden = false;
+    thumbImage.src = thumbUrl(card.id);
+    thumbButton.setAttribute('aria-label', `Lihat detail ${card.name} dalam 3D`);
+  }
 
   function render(): void {
-    nameEl.textContent = current?.name ?? '';
-    factsButton.hidden = !ready || current === null;
+    const open = ready && current !== null;
     hint.hidden = !ready || current !== null;
+    if (current && current.id !== rendered?.id) fillSheet(current);
+    sheet.dataset.open = String(open);
+    sheet.toggleAttribute('inert', !open);
   }
 
-  function setPanelOpen(open: boolean): void {
-    panel.hidden = !open;
-    bottom.hidden = open;
-    factsButton.setAttribute('aria-expanded', String(open));
-    if (open) {
-      closeButton.focus();
-    } else if (!factsButton.hidden) {
-      factsButton.focus();
+  // Thumbnail WebP bisa belum ada. Coba PNG penuh sekali, lalu sembunyikan gambar (tombol tetap bisa dipakai).
+  thumbImage.addEventListener('error', () => {
+    if (!rendered) return;
+    if (!triedFullImage) {
+      triedFullImage = true;
+      thumbImage.src = assetUrl(rendered.image);
+      return;
     }
-  }
-
-  function fillPanel(card: Card): void {
-    panelTitle.textContent = card.name;
-    panelCategory.textContent = card.category;
-    panelDesc.textContent = card.description;
-    panelTrivia.replaceChildren(el('strong', {}, ['Tahukah kamu? ']), card.didYouKnow);
-    panelList.replaceChildren(
-      ...card.facts.map((fact) =>
-        el('div', { class: 'fact' }, [el('dt', {}, [fact.label]), el('dd', {}, [fact.value])]),
-      ),
-    );
-  }
-
-  factsButton.addEventListener('click', () => {
-    if (!current) return;
-    fillPanel(current);
-    setPanelOpen(true);
+    thumbImage.hidden = true;
   });
-  closeButton.addEventListener('click', () => setPanelOpen(false));
+
+  const openDetail = (trigger: HTMLElement): void => {
+    if (rendered) onOpenDetail(rendered, trigger);
+  };
+  thumbButton.addEventListener('click', () => openDetail(thumbButton));
+  detailButton.addEventListener('click', () => openDetail(detailButton));
 
   render();
 
@@ -113,7 +134,6 @@ export function createHud(): Hud {
       current = null;
       loading.hidden = false;
       errorBox.hidden = true;
-      setPanelOpen(false);
       render();
     },
     showReady() {
@@ -134,6 +154,9 @@ export function createHud(): Hud {
     setCard(card) {
       current = card;
       render();
+    },
+    dispose() {
+      for (const control of controls) control.dispose();
     },
   };
 }

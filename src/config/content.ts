@@ -16,7 +16,7 @@ export const NAV_ITEMS = [
 export const STEPS = [
   { title: 'Buka link', text: 'Scan QR atau buka alamat situs di Chrome atau Safari.' },
   { title: 'Izinkan kamera', text: 'Browser akan meminta izin kamera. Izinkan agar kartu bisa dikenali.' },
-  { title: 'Arahkan ke kartu', text: 'Model 3D muncul di atas kartu dan berputar. Ketuk Penjelasan dan fakta untuk membaca detailnya.' },
+  { title: 'Arahkan ke kartu', text: 'Model 3D muncul di atas kartu dan berputar. Ketuk Putar audio untuk mendengar penjelasan, atau Detail 3D untuk membaca lengkap dan memutar modelnya.' },
 ] as const;
 
 export const FAQ = [
@@ -37,3 +37,11 @@ export const FAQ = [
     answer: 'Cek tips scan di atas, lalu muat ulang halaman AR. Jika kamera ditolak, izinkan akses kamera lewat pengaturan situs di browser.',
   },
 ] as const;
+
+export const AUDIO_COPY = {
+  unavailable: 'Audio belum tersedia untuk kartu ini.',
+  fileFailedUseSpeech: 'File audio gagal dimuat. Tekan putar untuk memakai suara perangkat.',
+  fileFailed: 'Audio gagal dimuat. Periksa koneksi, lalu coba lagi.',
+  speechFailed: 'Suara perangkat gagal diputar. Coba lagi.',
+  blocked: 'Browser menahan audio. Tekan tombol putar sekali lagi.',
+} as const;

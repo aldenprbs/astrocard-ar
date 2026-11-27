@@ -28,9 +28,15 @@ export interface Card {
   readonly image: string;
   readonly swatch: string;
   readonly visual: CardVisual;
-  /** Penjelasan singkat dalam bahasa sederhana, tampil di panel AR dan koleksi. */
+  /** Satu sampai dua kalimat untuk bottom sheet AR. Dijaga pendek agar sheet tidak melewati 30% layar. */
+  readonly summary: string;
+  /** Penjelasan lengkap dalam bahasa sederhana, tampil di popup detail. */
   readonly description: string;
   /** Satu fakta menarik, satu kalimat. */
   readonly didYouKnow: string;
   readonly facts: readonly Fact[];
+  /** Naskah suara. Sumber teks ElevenLabs dan bahan suara bawaan perangkat saat file audio belum ada. */
+  readonly narration: string;
+  /** Path file audio narasi relatif terhadap public/. */
+  readonly audio: string;
 }

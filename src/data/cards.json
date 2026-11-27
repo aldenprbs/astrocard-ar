@@ -33,7 +33,10 @@
         "label": "Peran",
         "value": "Pusat gravitasi Tata Surya"
       }
-    ]
+    ],
+    "summary": "Bintang di pusat Tata Surya. Cahaya dan panasnya menjadi sumber energi utama bagi Bumi.",
+    "narration": "Ini Matahari, bintang yang menjadi pusat Tata Surya. Gravitasinya yang sangat besar menahan semua planet agar tetap mengorbit. Cahayanya adalah sumber energi utama bagi kehidupan di Bumi. Di bagian dalamnya, hidrogen terus bergabung menjadi helium dan melepaskan energi yang luar biasa besar. Tahukah kamu? Cahaya Matahari butuh sekitar delapan menit dua puluh detik untuk sampai ke Bumi.",
+    "audio": "audio/sun.mp3"
   },
   {
     "id": "mercury",
@@ -73,7 +76,10 @@
         "label": "Satelit alami",
         "value": "Tidak ada"
       }
-    ]
+    ],
+    "summary": "Planet terkecil dan terdekat dengan Matahari. Siangnya sangat panas, malamnya sangat dingin.",
+    "narration": "Ini Merkurius, planet terkecil dan paling dekat dengan Matahari. Karena hampir tidak punya atmosfer, panas siang hari tidak tertahan dan langsung hilang saat malam. Akibatnya, suhunya sangat ekstrem, dari sekitar minus seratus delapan puluh derajat Celsius sampai empat ratus tiga puluh derajat Celsius. Permukaannya penuh kawah, mirip Bulan. Tahukah kamu? Satu hari di Merkurius berlangsung lebih lama daripada satu tahunnya.",
+    "audio": "audio/mercury.mp3"
   },
   {
     "id": "venus",
@@ -113,7 +119,10 @@
         "label": "Satelit alami",
         "value": "Tidak ada"
       }
-    ]
+    ],
+    "summary": "Ukurannya mirip Bumi, tetapi atmosfernya menahan panas. Venus adalah planet terpanas.",
+    "narration": "Ini Venus, planet yang ukurannya hampir sama dengan Bumi. Namun kondisinya sangat berbeda. Atmosfernya tebal dan kaya karbon dioksida, sehingga menahan panas dengan kuat. Karena itu Venus adalah planet terpanas di Tata Surya, dengan suhu rata-rata sekitar empat ratus enam puluh lima derajat Celsius. Tahukah kamu? Satu hari di Venus berlangsung lebih lama daripada satu tahunnya.",
+    "audio": "audio/venus.mp3"
   },
   {
     "id": "earth",
@@ -157,7 +166,10 @@
         "label": "Satelit alami",
         "value": "1 (Bulan)"
       }
-    ]
+    ],
+    "summary": "Satu-satunya planet yang kita tahu mendukung kehidupan. Sekitar 71 persen permukaannya tertutup air.",
+    "narration": "Ini Bumi, satu-satunya tempat yang sejauh ini diketahui mendukung kehidupan. Sekitar tujuh puluh satu persen permukaannya tertutup air. Atmosfernya yang kaya nitrogen dan oksigen melindungi makhluk hidup dan menjaga suhu tetap stabil. Sumbu Bumi miring dua puluh tiga setengah derajat, dan kemiringan inilah yang menghasilkan pergantian musim. Tahukah kamu? Di khatulistiwa, permukaan Bumi bergerak sekitar seribu enam ratus tujuh puluh kilometer per jam, tetapi kita tidak merasakannya karena semuanya ikut bergerak bersama.",
+    "audio": "audio/earth.mp3"
   },
   {
     "id": "moon",
@@ -193,7 +205,10 @@
         "label": "Atmosfer",
         "value": "Nyaris tidak ada"
       }
-    ]
+    ],
+    "summary": "Satu-satunya satelit alami Bumi. Tarikannya membuat air laut pasang dan surut.",
+    "narration": "Ini Bulan, satu-satunya satelit alami Bumi. Gravitasinya menarik air laut dan menyebabkan pasang surut. Bulan selalu menampakkan sisi yang sama ke Bumi, karena waktu berputarnya sama dengan waktu mengorbitnya. Permukaannya berupa kawah dan dataran gelap bekas lava purba. Tahukah kamu? Bulan menjauh dari Bumi sekitar tiga koma delapan sentimeter setiap tahun.",
+    "audio": "audio/moon.mp3"
   },
   {
     "id": "mars",
@@ -233,7 +248,10 @@
         "label": "Satelit alami",
         "value": "2 (Phobos dan Deimos)"
       }
-    ]
+    ],
+    "summary": "Disebut planet merah karena tanahnya berkarat. Ada jejak aliran air dari masa lalu.",
+    "narration": "Ini Mars, yang dijuluki planet merah. Warna merahnya berasal dari besi oksida, atau karat, di permukaannya. Atmosfernya tipis dan dingin, dengan suhu rata-rata sekitar minus enam puluh lima derajat Celsius. Jejak aliran air di masa lalu membuat Mars menjadi target utama penjelajahan robot. Tahukah kamu? Gunung berapi tertingginya, Olympus Mons, sekitar dua setengah kali lebih tinggi daripada Gunung Everest.",
+    "audio": "audio/mars.mp3"
   },
   {
     "id": "jupiter",
@@ -273,7 +291,10 @@
         "label": "Satelit alami",
         "value": "Lebih dari 90"
       }
-    ]
+    ],
+    "summary": "Planet terbesar di Tata Surya, tanpa permukaan padat. Badai raksasanya lebih lebar dari Bumi.",
+    "narration": "Ini Jupiter, planet terbesar di Tata Surya. Planet gas raksasa ini hampir seluruhnya terdiri dari hidrogen dan helium, dan tidak punya permukaan padat. Bintik Merah Raksasa di permukaannya adalah badai yang sudah teramati selama ratusan tahun, dan lebarnya melebihi Bumi. Tahukah kamu? Massa Jupiter sekitar dua setengah kali massa semua planet lain digabungkan.",
+    "audio": "audio/jupiter.mp3"
   },
   {
     "id": "saturn",
@@ -318,7 +339,10 @@
         "label": "Satelit terbesar",
         "value": "Titan"
       }
-    ]
+    ],
+    "summary": "Terkenal dengan cincinnya dari es dan batuan. Planet ini sangat ringan untuk ukurannya.",
+    "narration": "Ini Saturnus, planet yang terkenal dengan cincinnya yang megah. Cincin itu tersusun dari bongkahan es dan batuan, dari butiran kecil sampai sebesar rumah. Saturnus adalah planet gas raksasa dengan atmosfer hidrogen dan helium, dan sangat ringan untuk ukurannya. Tahukah kamu? Kepadatan rata-ratanya lebih kecil daripada air. Jika ada bak mandi yang cukup besar, planet ini akan mengapung.",
+    "audio": "audio/saturn.mp3"
   },
   {
     "id": "uranus",
@@ -354,7 +378,10 @@
         "label": "Jarak ke Matahari",
         "value": "± 2,9 miliar km"
       }
-    ]
+    ],
+    "summary": "Berputar dengan sumbu sangat miring, seakan menggelinding. Warna biru kehijauan dari gas metana.",
+    "narration": "Ini Uranus, planet raksasa es yang berputar dengan sumbu miring sekitar sembilan puluh delapan derajat. Karena itu, Uranus tampak seperti menggelinding di orbitnya. Warna biru kehijauannya berasal dari gas metana di atmosfer. Uranus juga punya cincin yang tipis dan gelap. Tahukah kamu? Tiap kutubnya mengalami siang terus-menerus selama sekitar empat puluh dua tahun, lalu malam terus-menerus selama waktu yang sama.",
+    "audio": "audio/uranus.mp3"
   },
   {
     "id": "neptune",
@@ -390,7 +417,10 @@
         "label": "Jarak ke Matahari",
         "value": "± 4,5 miliar km"
       }
-    ]
+    ],
+    "summary": "Planet terjauh dari Matahari, tetapi punya angin tercepat di Tata Surya.",
+    "narration": "Ini Neptunus, planet yang paling jauh dari Matahari. Warna birunya berasal dari metana di atmosfernya. Meski sangat jauh dari sumber panas, Neptunus punya angin tercepat di Tata Surya, yang bisa mencapai sekitar dua ribu seratus kilometer per jam. Tahukah kamu? Neptunus ditemukan pada tahun seribu delapan ratus empat puluh enam lewat perhitungan matematika, sebelum benar-benar terlihat lewat teleskop.",
+    "audio": "audio/neptune.mp3"
   },
   {
     "id": "pluto",
@@ -426,7 +456,10 @@
         "label": "Satelit terbesar",
         "value": "Charon"
       }
-    ]
+    ],
+    "summary": "Planet kerdil yang sangat dingin di tepi Tata Surya. Sejak 2006 bukan lagi planet.",
+    "narration": "Ini Pluto, planet kerdil yang berada di Sabuk Kuiper, wilayah benda-benda es di tepi Tata Surya. Sejak tahun dua ribu enam, Pluto tidak lagi digolongkan sebagai planet. Suhu permukaannya sekitar minus dua ratus tiga puluh derajat Celsius. Wahana New Horizons memotret hamparan nitrogen beku berbentuk hati di sana. Tahukah kamu? Wahana itu butuh hampir sepuluh tahun perjalanan untuk sampai ke Pluto.",
+    "audio": "audio/pluto.mp3"
   },
   {
     "id": "rocket",
@@ -458,7 +491,10 @@
         "label": "Fungsi",
         "value": "Meluncurkan muatan ke luar angkasa"
       }
-    ]
+    ],
+    "summary": "Bergerak dengan menyemburkan gas panas ke belakang. Dipakai mengantar muatan ke luar angkasa.",
+    "narration": "Ini roket peluncur. Roket bergerak dengan menyemburkan gas panas ke belakang. Menurut hukum ketiga Newton, semburan itu menghasilkan dorongan ke arah sebaliknya. Roket membawa bahan bakar dan pengoksidasinya sendiri, jadi tetap bisa bekerja di ruang hampa. Tahukah kamu? Agar bisa mengorbit Bumi, roket harus melaju sekitar tujuh koma delapan kilometer per detik, dan sekitar sebelas koma dua kilometer per detik agar benar-benar lepas dari gravitasi Bumi.",
+    "audio": "audio/rocket.mp3"
   },
   {
     "id": "iss",
@@ -494,6 +530,9 @@
         "label": "Fungsi",
         "value": "Riset antariksa"
       }
-    ]
+    ],
+    "summary": "Laboratorium yang mengorbit Bumi dan dihuni astronot dari berbagai negara.",
+    "narration": "Ini Stasiun Luar Angkasa Internasional, atau ISS. Stasiun ini adalah laboratorium yang mengorbit Bumi dan dihuni astronot dari berbagai negara. Pembangunannya melibatkan badan antariksa Amerika Serikat, Rusia, Eropa, Jepang, dan Kanada. Di sana para astronot meneliti pengaruh gravitasi yang sangat kecil pada tubuh manusia, bahan, dan tanaman. Tahukah kamu? ISS mengelilingi Bumi sekitar enam belas kali sehari, jadi astronot melihat sekitar enam belas matahari terbit setiap hari.",
+    "audio": "audio/iss.mp3"
   }
 ]

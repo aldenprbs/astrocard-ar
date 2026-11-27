@@ -150,18 +150,8 @@ a {
 .hud-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
-}
-
-.hud-name {
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-1);
-  background: var(--color-panel);
-  font-weight: 700;
-}
-
-.hud-name:empty {
-  display: none;
 }
 
 .hud-bottom {
@@ -177,54 +167,8 @@ a {
   text-align: center;
 }
 
-.panel {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: grid;
-  gap: var(--space-3);
-  max-height: 72%;
-  padding: 0 var(--space-3) max(var(--space-4), env(safe-area-inset-bottom));
-  overscroll-behavior: contain;
-  overflow: auto;
-  border-radius: var(--radius-2) var(--radius-2) 0 0;
-  background: var(--color-panel);
-  color: var(--color-on-panel);
-}
-
-.panel-head {
-  position: sticky;
-  top: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-block: var(--space-3);
-  background: var(--color-panel);
-}
-
 .panel-title {
   font-size: 1.25rem;
-}
-
-.panel-category {
-  color: var(--color-on-panel-soft);
-  font-size: 0.875rem;
-}
-
-.panel-desc {
-  line-height: 1.65;
-}
-
-.panel-trivia {
-  color: var(--color-on-panel-soft);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-.panel-trivia strong {
-  color: var(--color-on-panel);
 }
 
 .facts {

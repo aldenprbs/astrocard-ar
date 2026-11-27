@@ -17,6 +17,7 @@ import {
 } from 'three';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone as cloneModel } from 'three/addons/utils/SkeletonUtils.js';
 import { SCENE_UNITS } from '../config/constants';
 import type { CardVisual, GlbVisual, SphereVisual } from '../types/card';
 import { assetUrl } from '../utils/asset-url';
@@ -28,6 +29,15 @@ export interface Visual3D {
   // Diputar oleh animation loop. Terpisah dari root agar kemiringan sumbu
   // tidak ikut berputar (jika ikut, planet akan tampak goyang).
   readonly spinner: Object3D;
+  // Melepas resource milik visual ini. Model GLB tidak dilepas di sini karena
+  // geometri dan materialnya dimiliki ModelCache dan dipakai bersama AR dan popup.
+  dispose(): void;
+}
+
+export interface ModelCache {
+  /** Memuat GLB sekali per path. Pemanggil wajib meng-clone hasilnya, bukan memakainya langsung. */
+  load(src: string): Promise<Object3D>;
+  dispose(): void;
 }
 
 const degToRad = (deg: number): number => (deg * Math.PI) / 180;
@@ -80,12 +90,11 @@ async function buildSphere(spec: SphereVisual): Promise<Visual3D> {
   const root = new Group();
   root.rotation.z = degToRad(spec.tiltDeg ?? 0);
   root.add(spinner);
-  return { root, spinner };
+  return { root, spinner, dispose: () => disposeObject(root) };
 }
 
-async function buildGlb(spec: GlbVisual): Promise<Visual3D> {
-  const gltf = await gltfLoader.loadAsync(assetUrl(spec.src));
-  const model = gltf.scene;
+async function buildGlb(spec: GlbVisual, cache: ModelCache): Promise<Visual3D> {
+  const model = cloneModel(await cache.load(spec.src));
   const [rx, ry, rz]: readonly [number, number, number] = spec.rotationDeg ?? [0, 0, 0];
   model.rotation.set(degToRad(rx), degToRad(ry), degToRad(rz));
 
@@ -103,11 +112,30 @@ async function buildGlb(spec: GlbVisual): Promise<Visual3D> {
 
   const root = new Group();
   root.add(spinner);
-  return { root, spinner };
+  return { root, spinner, dispose: () => undefined };
 }
 
-export function buildVisual(visual: CardVisual): Promise<Visual3D> {
-  return visual.type === 'glb' ? buildGlb(visual) : buildSphere(visual);
+export function createModelCache(): ModelCache {
+  const entries = new Map<string, Promise<Object3D>>();
+  return {
+    load(src) {
+      const existing = entries.get(src);
+      if (existing) return existing;
+      const pending = gltfLoader.loadAsync(assetUrl(src)).then((gltf) => gltf.scene);
+      entries.set(src, pending);
+      // Entri gagal dibuang agar percobaan berikutnya memuat ulang, bukan mengulang error lama.
+      void pending.catch(() => entries.delete(src));
+      return pending;
+    },
+    dispose() {
+      for (const pending of entries.values()) void pending.then(disposeObject, () => undefined);
+      entries.clear();
+    },
+  };
+}
+
+export function buildVisual(visual: CardVisual, cache: ModelCache): Promise<Visual3D> {
+  return visual.type === 'glb' ? buildGlb(visual, cache) : buildSphere(visual);
 }
 
 export function buildFallbackVisual(): Promise<Visual3D> {

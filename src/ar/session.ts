@@ -5,10 +5,15 @@ import type { Card } from '../types/card';
 import { assetUrl } from '../utils/asset-url';
 import { logError } from '../utils/logger';
 import { withTimeout } from '../utils/timeout';
-import { buildFallbackVisual, buildVisual, disposeObject, type Visual3D } from './visuals';
+import { buildFallbackVisual, buildVisual, createModelCache, type ModelCache, type Visual3D } from './visuals';
 
 export interface ArSession {
+  /** Cache model milik sesi ini. Popup detail memakainya agar GLB yang sama tidak diunduh dan diurai dua kali. */
+  readonly cache: ModelCache;
   stop(): void;
+  /** Menghentikan render Three.js saja. Kamera dan tracking MindAR tetap berjalan. */
+  pause(): void;
+  resume(): void;
 }
 
 export interface ArSessionOptions {
@@ -17,9 +22,9 @@ export interface ArSessionOptions {
   readonly onTargetChange: (card: Card | null) => void;
 }
 
-async function loadVisual(card: Card): Promise<Visual3D> {
+async function loadVisual(card: Card, cache: ModelCache): Promise<Visual3D> {
   try {
-    return await withTimeout(buildVisual(card.visual), AR_CONFIG.assetTimeoutMs, `Aset ${card.id}`);
+    return await withTimeout(buildVisual(card.visual, cache), AR_CONFIG.assetTimeoutMs, `Aset ${card.id}`);
   } catch (error) {
     // Satu aset gagal tidak boleh menggagalkan seluruh sesi.
     logError('visual-load-failed', error, { card: card.id });
@@ -63,6 +68,7 @@ export async function startArSession(options: ArSessionOptions): Promise<ArSessi
   sun.position.set(1, 1, 2);
   scene.add(sun);
 
+  const cache = createModelCache();
   const tracked: Card[] = [];
   const notify = (): void => onTargetChange(tracked.at(-1) ?? null);
   const anchorGroups = new Map<string, Group>();
@@ -82,6 +88,7 @@ export async function startArSession(options: ArSessionOptions): Promise<ArSessi
     };
   }
 
+  const visuals: Visual3D[] = [];
   const spinners: Object3D[] = [];
   let stopped = false;
 
@@ -94,7 +101,8 @@ export async function startArSession(options: ArSessionOptions): Promise<ArSessi
     } catch (error) {
       logError('ar-stop-failed', error);
     }
-    for (const group of anchorGroups.values()) disposeObject(group);
+    for (const visual of visuals) visual.dispose();
+    cache.dispose();
     renderer.dispose();
     renderer.domElement.remove();
   };
@@ -109,20 +117,21 @@ export async function startArSession(options: ArSessionOptions): Promise<ArSessi
   };
 
   async function mountWhenReady(card: Card): Promise<void> {
-    const visual = await loadVisual(card);
+    const visual = await loadVisual(card, cache);
     const group = anchorGroups.get(card.id);
     if (stopped || !group) {
-      disposeObject(visual.root);
+      visual.dispose();
       return;
     }
     mountOnAnchor(group, visual);
+    visuals.push(visual);
     spinners.push(visual.spinner);
   }
 
-  try {
-    await mindar.start();
-
-    let last = 0;
+  let last = 0;
+  const startLoop = (): void => {
+    // Reset agar jeda panjang (popup terbuka) tidak terbaca sebagai satu frame raksasa.
+    last = 0;
     renderer.setAnimationLoop((time: number) => {
       // Batas 0,1 detik mencegah lompatan rotasi setelah tab sempat di-background.
       const delta = last === 0 ? 0 : Math.min((time - last) / 1000, 0.1);
@@ -130,10 +139,24 @@ export async function startArSession(options: ArSessionOptions): Promise<ArSessi
       for (const spinner of spinners) spinner.rotation.y += AR_CONFIG.spinRadPerSec * delta;
       renderer.render(scene, camera);
     });
+  };
+
+  try {
+    await mindar.start();
+    startLoop();
   } catch (error) {
     stop();
     throw error;
   }
 
-  return { stop };
+  return {
+    cache,
+    stop,
+    pause() {
+      if (!stopped) renderer.setAnimationLoop(null);
+    },
+    resume() {
+      if (!stopped) startLoop();
+    },
+  };
 }

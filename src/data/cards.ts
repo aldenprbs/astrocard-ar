@@ -84,9 +84,12 @@ function parseCard(value: unknown, index: number): Card {
     image: str(value, 'image', where),
     swatch: str(value, 'swatch', where),
     visual: parseVisual(value['visual'], where),
+    summary: str(value, 'summary', where),
     description: str(value, 'description', where),
     didYouKnow: str(value, 'didYouKnow', where),
     facts: parseFacts(value['facts'], where),
+    narration: str(value, 'narration', where),
+    audio: str(value, 'audio', where),
   };
 }
 

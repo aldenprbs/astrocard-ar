@@ -32,3 +32,26 @@ export const SCENE_UNITS = {
   modelMaxSize: 0.7,
   liftAboveCard: 0.4,
 } as const;
+
+export const AUDIO_CONFIG = {
+  probeTimeoutMs: 4_000,
+  // Perangkat tanpa mesin suara yang jalan membuat tombol macet di "Memuat".
+  // Batas ini mengubahnya menjadi pesan error.
+  speechStartTimeoutMs: 4_000,
+  speechLang: 'id-ID',
+  speechRate: 1,
+} as const;
+
+// Dipakai juga sebagai --modal-ms di CSS agar animasi dan penundaan sembunyi tidak berselisih.
+export const MODAL_CONFIG = {
+  animMs: 250,
+} as const;
+
+export const VIEWER_CONFIG = {
+  fovDeg: 40,
+  maxPixelRatio: 2,
+  fitMargin: 1.25,
+  minZoomFactor: 0.5,
+  maxZoomFactor: 2.5,
+  dampingFactor: 0.08,
+} as const;
