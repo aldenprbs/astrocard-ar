@@ -153,16 +153,10 @@
   height: 100%;
   min-height: 0;
   background: var(--color-panel);
-  transform: scale(0.96);
-  transition: transform var(--modal-ms) var(--ease);
 }
 
 .modal-panel:focus {
   outline: none;
-}
-
-.modal[data-open='true'] .modal-panel {
-  transform: none;
 }
 
 .modal-head {
@@ -275,8 +269,28 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sheet,
-  .modal,
-  .modal-panel {
+  .modal {
     transition: none;
+  }
+}
+
+@keyframes sheet-item {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet.is-switching > * {
+    animation: sheet-item 360ms var(--ease) backwards;
+  }
+
+  .sheet.is-switching > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .sheet.is-switching > :nth-child(3) {
+    animation-delay: 120ms;
   }
 }

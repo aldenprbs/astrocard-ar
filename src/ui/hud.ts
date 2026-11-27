@@ -87,6 +87,9 @@ export function createHud(options: HudOptions): Hud {
     ]),
   ]);
   retryButton.addEventListener('click', () => retryHandler?.());
+  sheet.addEventListener('animationend', (event) => {
+    if (event.target !== sheet) sheet.classList.remove('is-switching');
+  });
 
   const element = el('div', { class: 'hud' }, [top, bottom, sheet, loading, errorBox]);
 
@@ -103,8 +106,15 @@ export function createHud(options: HudOptions): Hud {
   function render(): void {
     const open = ready && current !== null;
     hint.hidden = !ready || current !== null;
-    if (current && current.id !== rendered?.id) fillSheet(current);
+    const changed = current !== null && current.id !== rendered?.id;
+    if (current && changed) fillSheet(current);
+    const wasOpen = sheet.dataset.open === 'true';
     sheet.dataset.open = String(open);
+    if (open && (changed || !wasOpen)) {
+      sheet.classList.remove('is-switching');
+      void sheet.offsetWidth; // memulai ulang animasi CSS
+      sheet.classList.add('is-switching');
+    }
     sheet.toggleAttribute('inert', !open);
   }
 

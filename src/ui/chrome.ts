@@ -1,6 +1,7 @@
 import { APP_NAME, ROUTES } from '../config/constants';
 import { NAV_ITEMS } from '../config/content';
 import { el } from '../utils/dom';
+import { logError } from '../utils/logger';
 import { scrollToSection } from '../utils/scroll';
 import { currentPath, goHome, type Cleanup } from './router';
 
@@ -36,6 +37,21 @@ export function isPlainClick(event: Event): boolean {
   return !(event instanceof MouseEvent) || (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey);
 }
 
+/** Animasi scroll-reveal untuk halaman selain landing. GSAP dimuat lazy, tanpa GSAP halaman tetap utuh. */
+export function startPageMotion(main: HTMLElement, route: string): Cleanup {
+  let disposed = false;
+  let stop: Cleanup | null = null;
+  void import('./motion')
+    .then(({ initLandingMotion }) => {
+      if (!disposed) stop = initLandingMotion(main);
+    })
+    .catch((error: unknown) => logError('page-motion-failed', error, { route }));
+  return () => {
+    disposed = true;
+    stop?.();
+  };
+}
+
 export function createHeader(): Header {
   const skip = el('a', { class: 'skip-link', href: `#${MAIN_ID}` }, ['Lewati ke konten']);
   const brand = el('a', { class: 'brand', href: `#${ROUTES.landing}`, 'aria-label': `${APP_NAME}, kembali ke awal` }, [
@@ -43,6 +59,8 @@ export function createHeader(): Header {
     el('span', {}, ['AstroCard']),
   ]);
   const nav = el('nav', { class: 'nav-links', 'aria-label': 'Menu utama' }, navLinks('nav-link'));
+  const indicator = el('span', { class: 'nav-indicator', 'aria-hidden': 'true' });
+  nav.append(indicator);
   const cta = el('a', { class: 'btn btn-primary btn-sm', href: `#${ROUTES.ar}` }, ['Mulai scan']);
   const menuButton = el(
     'button',
@@ -99,6 +117,27 @@ export function createHeader(): Header {
     header.classList.toggle('is-scrolled', window.scrollY > 8);
   };
 
+  // Satu indikator berpindah dan menyesuaikan ukuran ke tautan aktif, bukan tiap tautan berganti latar sendiri.
+  const placeIndicator = (): void => {
+    const active = nav.querySelector<HTMLElement>('.nav-link[aria-current]');
+    if (!active || active.offsetWidth === 0) {
+      indicator.style.opacity = '0';
+      return;
+    }
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.height = `${active.offsetHeight}px`;
+    indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    indicator.style.opacity = '1';
+    // Penempatan pertama langsung, supaya indikator tidak meluncur dari pojok.
+    requestAnimationFrame(() => {
+      indicator.dataset['ready'] = 'true';
+    });
+  };
+  const navObserver = new MutationObserver(placeIndicator);
+  navObserver.observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+  window.addEventListener('resize', placeIndicator);
+  if ('fonts' in document) void document.fonts.ready.then(placeIndicator);
+
   header.addEventListener('click', onHeaderClick);
   menuButton.addEventListener('click', () => setMenu(drawer.hidden === true));
   document.addEventListener('click', onDocumentClick);
@@ -113,6 +152,8 @@ export function createHeader(): Header {
       document.removeEventListener('click', onDocumentClick);
       document.removeEventListener('keydown', onKeydown);
       desktop.removeEventListener('change', onBreakpoint);
+      navObserver.disconnect();
+      window.removeEventListener('resize', placeIndicator);
       window.removeEventListener('scroll', onScroll);
     },
   };

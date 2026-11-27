@@ -1,4 +1,4 @@
-/* Landing dan halaman dalam: dark, satu aksen lime, Inter saja (tanpa font monospace). */
+/* Landing dan halaman dalam: dark, satu aksen lime, Plus Jakarta Sans saja (tanpa font monospace). */
 html {
   background: var(--color-bg);
 }
@@ -140,6 +140,7 @@ body {
 }
 
 .nav-links {
+  position: relative;
   display: none;
   align-items: center;
   gap: var(--space-1);
@@ -166,7 +167,6 @@ body {
   color: var(--color-text);
 }
 
-.nav-link[aria-current],
 .drawer-link[aria-current] {
   background: rgba(255, 255, 255, 0.07);
 }
@@ -921,4 +921,48 @@ body {
 
 .fact dt {
   font-size: 0.875rem;
+}
+
+/* Indikator nav yang bergeser ke tautan aktif (chrome.ts) */
+.nav-link {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.07);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-indicator[data-ready='true'] {
+  transition:
+    transform 360ms var(--ease),
+    width 360ms var(--ease),
+    height 360ms var(--ease),
+    opacity 200ms var(--ease);
+}
+
+/* Tile koleksi: tombol pembuka popup penjelasan */
+.tile-preview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tile-preview img {
+  transition: border-color 180ms var(--ease);
+}
+
+.tile-preview:hover img {
+  border-color: var(--color-border-strong);
 }

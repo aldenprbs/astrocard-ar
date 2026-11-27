@@ -44,7 +44,7 @@ export const AUDIO_CONFIG = {
 
 // Dipakai juga sebagai --modal-ms di CSS agar animasi dan penundaan sembunyi tidak berselisih.
 export const MODAL_CONFIG = {
-  animMs: 250,
+  animMs: 420,
 } as const;
 
 export const VIEWER_CONFIG = {

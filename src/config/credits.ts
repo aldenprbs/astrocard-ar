@@ -83,10 +83,10 @@ export const CREDITS: readonly Credit[] = [
     url: 'https://hiukim.github.io/mind-ar-js-doc/',
   },
   {
-    name: 'Inter oleh The Inter Project Authors',
+    name: 'Plus Jakarta Sans oleh The Plus Jakarta Sans Project Authors',
     use: 'Font antarmuka (dilayani dari domain sendiri)',
     license: 'SIL OFL 1.1',
-    url: 'https://rsms.me/inter/',
+    url: 'https://github.com/tokotype/PlusJakartaSans',
   },
   {
     name: 'Three.js',

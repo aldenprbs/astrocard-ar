@@ -4,6 +4,7 @@ import { thumbUrl } from '../utils/asset-url';
 import { el } from '../utils/dom';
 import { lockScroll, prefersReducedMotion } from '../utils/scroll';
 import { icon } from './icons';
+import { MORPH_EASE, flipOf, insetOf, isVisible } from './morph';
 
 export interface CardDialog {
   readonly element: HTMLDialogElement;
@@ -13,19 +14,11 @@ export interface CardDialog {
 
 const OPEN_MS = 520;
 const CLOSE_MS = 360;
-const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const EASE = MORPH_EASE;
 // Sama dengan --radius-xl dan --radius-2xl, dipakai di keyframe karena var() tidak bisa dihitung di sini.
 const CARD_RADIUS = 16;
 const PANEL_RADIUS = 24;
 
-/** Potongan panel yang tepat menutupi `rect`. Dianimasikan ke inset(0) agar kartu terlihat membesar menjadi panel. */
-const insetOf = (rect: DOMRect, panel: DOMRect, radius: number): string =>
-  `inset(${rect.top - panel.top}px ${panel.right - rect.right}px ${panel.bottom - rect.bottom}px ${rect.left - panel.left}px round ${radius}px)`;
-
-const flipOf = (from: DOMRect, to: DOMRect): string =>
-  `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`;
-
-const isVisible = (rect: DOMRect): boolean => rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
 
 /**
  * Popup penjelasan kartu. Gambar kartu di rail terbang ke posisinya di popup (FLIP), sementara panel

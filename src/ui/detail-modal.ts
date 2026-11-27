@@ -8,6 +8,7 @@ import { lockScroll, prefersReducedMotion } from '../utils/scroll';
 import type { ModelViewer } from '../viewer/model-viewer';
 import { createAudioMessage, createPlayButton, createReplayButton, type Control } from './audio-controls';
 import { icon } from './icons';
+import { MORPH_EASE, insetOf, isVisible } from './morph';
 
 export interface DetailModal {
   readonly element: HTMLElement;
@@ -167,8 +168,31 @@ export function createDetailModal(options: DetailModalOptions): DetailModal {
     }
   }
 
+  const panelRadius = (): number => Number.parseFloat(getComputedStyle(panel).borderTopLeftRadius) || 0;
+
+  // Panel dibuka dari bingkai tombol pemicu lewat clip-path, jadi isi tidak melar. Arah dibalik saat ditutup.
+  function morphIn(from: DOMRect): void {
+    panel.getAnimations().forEach((animation) => animation.cancel());
+    if (prefersReducedMotion() || !isVisible(from)) return;
+    const box = panel.getBoundingClientRect();
+    const options = { duration: MODAL_CONFIG.animMs, easing: MORPH_EASE };
+    panel.animate([{ clipPath: insetOf(from, box, 8) }, { clipPath: insetOf(box, box, panelRadius()) }], options);
+    body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 140, easing: MORPH_EASE, fill: 'backwards' });
+  }
+
+  function morphOut(to: DOMRect | undefined): void {
+    if (prefersReducedMotion() || !to || !isVisible(to)) return;
+    const box = panel.getBoundingClientRect();
+    panel.animate([{ clipPath: insetOf(box, box, panelRadius()) }, { clipPath: insetOf(to, box, 8) }], {
+      duration: MODAL_CONFIG.animMs,
+      easing: MORPH_EASE,
+      fill: 'forwards',
+    });
+  }
+
   function open(card: Card, trigger: HTMLElement): void {
     if (opened) return;
+    const from = trigger.getBoundingClientRect();
     opened = true;
     currentCard = card;
     returnFocus = trigger;
@@ -180,6 +204,7 @@ export function createDetailModal(options: DetailModalOptions): DetailModal {
     // Paksa reflow supaya transisi pembuka berangkat dari keadaan tertutup.
     void root.offsetWidth;
     root.dataset.open = 'true';
+    morphIn(from);
 
     unlockScroll = lockScroll();
     for (const target of inertTargets()) target.setAttribute('inert', '');
@@ -204,9 +229,11 @@ export function createDetailModal(options: DetailModalOptions): DetailModal {
     unlockScroll = null;
     for (const target of inertTargets()) target.removeAttribute('inert');
 
+    morphOut(returnFocus?.getBoundingClientRect());
     root.dataset.open = 'false';
     hideTimer = window.setTimeout(() => {
       root.hidden = true;
+      panel.getAnimations().forEach((animation) => animation.cancel());
     }, prefersReducedMotion() ? 0 : MODAL_CONFIG.animMs);
 
     returnFocus?.focus({ preventScroll: true });
