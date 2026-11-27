@@ -57,14 +57,18 @@ export function createDetailModal(options: DetailModalOptions): DetailModal {
   const factList = el('dl', { class: 'facts' });
 
   const body = el('div', { class: 'modal-body' }, [
-    viewerBox,
-    viewerHint,
-    el('div', { class: 'modal-audio' }, [play.element, replay.element]),
-    message.element,
-    description,
-    trivia,
-    el('h3', { class: 'modal-subtitle' }, ['Spesifikasi singkat']),
-    factList,
+    el('div', { class: 'modal-visual' }, [
+      viewerBox,
+      viewerHint,
+      el('div', { class: 'modal-audio' }, [play.element, replay.element]),
+      message.element,
+    ]),
+    el('div', { class: 'modal-info' }, [
+      description,
+      trivia,
+      el('h3', { class: 'modal-subtitle' }, ['Spesifikasi singkat']),
+      factList,
+    ]),
   ]);
 
   const panel = el('div', { class: 'modal-panel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'detail-title', tabindex: '-1' }, [

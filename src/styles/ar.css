@@ -294,3 +294,27 @@
     animation-delay: 120ms;
   }
 }
+
+.modal-visual,
+.modal-info {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+/* Layar lebar dan cukup tinggi: viewer di kiri, teks di kanan, muat tanpa scroll. */
+@media (min-width: 56rem) and (min-height: 34rem) {
+  .modal-panel {
+    max-width: 64rem;
+  }
+
+  .modal-body {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .viewer {
+    height: clamp(16rem, 56dvh, 28rem);
+  }
+}

@@ -31,21 +31,18 @@ export function createCardDialog(): CardDialog {
   const title = el('h2', { class: 'cdialog-title', id: 'cdialog-title' });
   const description = el('p', { class: 'cdialog-desc', id: 'cdialog-desc' });
   const trivia = el('p', { class: 'cdialog-trivia' });
-  const facts = el('dl', { class: 'spec-list' });
+  const facts = el('dl', { class: 'cdialog-facts' });
   const closeButton = el('button', { class: 'cdialog-close', type: 'button', 'aria-label': 'Tutup penjelasan' }, [icon('close')]);
-  const body = el('div', { class: 'cdialog-body' }, [
-    category,
-    title,
+  const head = el('div', { class: 'cdialog-head' }, [category, title]);
+  const content = el('div', { class: 'cdialog-content' }, [
     description,
     trivia,
     facts,
     el('div', { class: 'actions' }, [el('a', { class: 'btn btn-primary', href: `#${ROUTES.ar}` }, ['Coba scan kartu ini'])]),
   ]);
-  const panel = el('div', { class: 'cdialog-panel' }, [
-    closeButton,
-    el('figure', { class: 'cdialog-media' }, [image]),
-    body,
-  ]);
+  // Scroll hanya terjadi di dalam scroller (layar sangat pendek). Tombol tutup tetap di sudut panel.
+  const scroller = el('div', { class: 'cdialog-scroll' }, [el('figure', { class: 'cdialog-media' }, [image]), head, content]);
+  const panel = el('div', { class: 'cdialog-panel' }, [closeButton, scroller]);
   const dialog = el('dialog', { class: 'cdialog', 'aria-labelledby': 'cdialog-title', 'aria-describedby': 'cdialog-desc' }, [panel]);
 
   let source: HTMLElement | null = null;
@@ -64,13 +61,9 @@ export function createCardDialog(): CardDialog {
     description.textContent = card.description;
     trivia.replaceChildren(el('strong', {}, ['Tahukah kamu? ']), card.didYouKnow);
     facts.replaceChildren(
-      ...card.facts.map((fact, i) => {
-        const row = el('div', { class: 'spec-row' }, [el('dt', {}, [fact.label]), el('dd', {}, [fact.value])]);
-        row.style.setProperty('--i', String(i));
-        return row;
-      }),
+      ...card.facts.map((fact) => el('div', { class: 'cdialog-fact' }, [el('dt', {}, [fact.label]), el('dd', {}, [fact.value])])),
     );
-    panel.scrollTop = 0;
+    scroller.scrollTop = 0;
   }
 
   function open(card: Card, origin: HTMLElement): void {
@@ -93,7 +86,7 @@ export function createCardDialog(): CardDialog {
     const box = panel.getBoundingClientRect();
     run(panel, [{ clipPath: insetOf(from, box, CARD_RADIUS) }, { clipPath: insetOf(box, box, PANEL_RADIUS) }], OPEN_MS);
     run(image, [{ transform: flipOf(from, to) }, { transform: 'none' }], OPEN_MS);
-    run(body, [{ opacity: 0 }, { opacity: 1 }], 320, 180);
+    for (const part of [head, content]) run(part, [{ opacity: 0 }, { opacity: 1 }], 320, 180);
     run(closeButton, [{ opacity: 0 }, { opacity: 1 }], 240, 260);
   }
 
@@ -112,7 +105,7 @@ export function createCardDialog(): CardDialog {
           ? [
               run(panel, [{ clipPath: insetOf(box, box, PANEL_RADIUS) }, { clipPath: insetOf(to, box, CARD_RADIUS) }], CLOSE_MS),
               run(image, [{ transform: 'none' }, { transform: flipOf(to, here) }], CLOSE_MS),
-              run(body, [{ opacity: 1 }, { opacity: 0 }], 140),
+              ...[head, content].map((part) => run(part, [{ opacity: 1 }, { opacity: 0 }], 140)),
               run(closeButton, [{ opacity: 1 }, { opacity: 0 }], 120),
             ]
           : [run(panel, [{ opacity: 1 }, { opacity: 0 }], 180)];
